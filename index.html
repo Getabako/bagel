@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoffeeJack | 最高のベーグルをあなたに</title>
+  <meta name="description" content="秋田県の美味しいベーグルとコーヒーのお店、CoffeeJackのランディングページです。">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --brand: #a30000;
+      --accent: #945e00;
+      --ink: #241917;
+      --paper: #fffaf4;
+      --muted: #6f5f58;
+      --line: rgba(163, 0, 0, .14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(163, 0, 0, .08), transparent 34rem),
+        radial-gradient(circle at 86% 18%, rgba(148, 94, 0, .10), transparent 28rem),
+        linear-gradient(180deg, #fffaf4 0%, #fff7ef 48%, #ffffff 100%);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(36, 25, 23, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36, 25, 23, .035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .75), transparent 72%);
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .glass {
+      background: rgba(255, 250, 244, .78);
+      border: 1px solid rgba(255, 255, 255, .72);
+      box-shadow: 0 20px 70px rgba(49, 25, 16, .12);
+      backdrop-filter: blur(18px);
+    }
+
+    .section-pad { padding: 5.5rem 0; scroll-margin-top: 88px; }
+    .hero-min { min-height: min(860px, calc(100vh - 76px)); }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand), #6f0000);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 16px 32px rgba(163, 0, 0, .25);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    }
+
+    .cta:hover,
+    .cta:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 44px rgba(163, 0, 0, .32);
+      filter: saturate(1.08);
+      outline: none;
+    }
+
+    .soft-card {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .68);
+      box-shadow: 0 20px 54px rgba(53, 26, 13, .08);
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+
+    .soft-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(163, 0, 0, .28);
+      box-shadow: 0 26px 74px rgba(53, 26, 13, .12);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      color: var(--brand);
+      font-weight: 800;
+      font-size: .78rem;
+      letter-spacing: 0;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--brand);
+    }
+
+    .nav-link {
+      position: relative;
+      padding: .45rem .1rem;
+      color: rgba(36, 25, 23, .78);
+      font-size: .86rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: .18rem;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--brand);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .25s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .image-frame {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .75);
+      box-shadow: 0 32px 84px rgba(54, 25, 12, .18);
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.015);
+      transition: transform .7s ease;
+    }
+
+    .image-frame:hover img { transform: scale(1.055); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .faq-btn[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
+
+    @media (max-width: 767px) {
+      .section-pad { padding: 4rem 0; }
+      .hero-min { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="fixed inset-x-0 top-0 z-50 px-4 py-3" aria-label="サイトヘッダー">
+    <div class="glass mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 py-3 md:px-6">
+      <a href="#hero" class="flex items-center gap-3" aria-label="CoffeeJack トップへ">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-[#a30000] text-sm font-black text-white shadow-lg shadow-red-950/20">CJ</span>
+        <span class="leading-tight">
+          <span class="block text-base font-black text-[#241917]">CoffeeJack</span>
+          <span class="block text-xs font-bold text-[#6f5f58]">Akita Bagel & Coffee</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-5 lg:flex" aria-label="ページ内ナビゲーション">
+        <a class="nav-link" href="#features">特徴</a>
+        <a class="nav-link" href="#plans">料金</a>
+        <a class="nav-link" href="#contact">お問い合わせ</a>
+        <a class="nav-link" href="#hero">ヒーロー</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#voices">お客様の声</a>
+        <a class="nav-link" href="#company">会社情報</a>
+      </nav>
+      <a class="cta hidden px-5 text-sm sm:inline-flex" href="mailto:info@example.com">今すぐ注文する</a>
+      <button id="menuButton" class="grid h-11 w-11 place-items-center rounded-full border border-[#a30000]/20 bg-white/70 text-[#a30000] lg:hidden" type="button" aria-label="メニューを開閉" aria-expanded="false">
+        <span class="h-0.5 w-5 rounded-full bg-current shadow-[0_7px_0_current,0_-7px_0_current]"></span>
+      </button>
+    </div>
+    <nav id="mobileNav" class="glass mx-auto mt-3 hidden max-w-7xl rounded-2xl px-5 py-4 lg:hidden" aria-label="モバイルナビゲーション">
+      <div class="grid gap-2 sm:grid-cols-2">
+        <a class="nav-link" href="#features">サービスの特徴・強み</a>
+        <a class="nav-link" href="#plans">料金プラン</a>
+        <a class="nav-link" href="#contact">お問い合わせフォーム</a>
+        <a class="nav-link" href="#hero">ヒーロー</a>
+        <a class="nav-link" href="#faq">よくある質問</a>
+        <a class="nav-link" href="#voices">お客様の声</a>
+        <a class="nav-link" href="#company">会社情報</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="features" class="section-pad pt-32 md:pt-36" aria-labelledby="features-title">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[1.05fr_.95fr]">
+        <div class="reveal">
+          <p class="eyebrow">FEATURES</p>
+          <h2 id="features-title" class="mt-4 max-w-2xl text-4xl font-black leading-tight text-[#241917] md:text-6xl">秋田の朝に、きちんとおいしい余白を。</h2>
+          <p class="mt-6 max-w-2xl text-base leading-8 text-[#5d4f49] md:text-lg">CoffeeJackは、地元食材の風味を活かしたベーグルと、香りの輪郭まで丁寧に整えたコーヒーを届ける小さな専門店です。日常使いにも、旅の一杯にも、年齢や国籍を問わず心地よく選べる味を目指しています。</p>
+          <div class="mt-9 grid gap-4 sm:grid-cols-3">
+            <article class="soft-card rounded-lg p-5">
+              <span class="text-3xl font-black text-[#a30000]">01</span>
+              <h3 class="mt-3 text-lg font-black">外は香ばしく中はもっちり</h3>
+              <p class="mt-3 text-sm leading-7 text-[#6f5f58]">低温発酵で小麦の甘みを引き出し、毎日食べやすい軽さに焼き上げます。</p>
+            </article>
+            <article class="soft-card rounded-lg p-5">
+              <span class="text-3xl font-black text-[#a30000]">02</span>
+              <h3 class="mt-3 text-lg font-black">コーヒーとの相性設計</h3>
+              <p class="mt-3 text-sm leading-7 text-[#6f5f58]">浅煎りから深煎りまで、ベーグルの具材に合わせたペアリングを提案します。</p>
+            </article>
+            <article class="soft-card rounded-lg p-5">
+              <span class="text-3xl font-black text-[#a30000]">03</span>
+              <h3 class="mt-3 text-lg font-black">多言語でも注文しやすい</h3>
+              <p class="mt-3 text-sm leading-7 text-[#6f5f58]">外国人のお客様にもわかりやすい表示と、シンプルなセット構成です。</p>
+            </article>
+          </div>
+        </div>
+        <div class="image-frame reveal aspect-square rounded-[2rem]">
+          <img src="images/feature-1.png" alt="焼きたてベーグルとコーヒーの盛り合わせ">
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="section-pad bg-white/45" aria-labelledby="plans-title">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="reveal mx-auto max-w-3xl text-center">
+          <p class="eyebrow justify-center">PRICE</p>
+          <h2 id="plans-title" class="mt-4 text-4xl font-black leading-tight md:text-5xl">気分で選べる3つのプラン</h2>
+          <p class="mt-5 text-base leading-8 text-[#5d4f49]">朝食、ランチ、手土産まで。わかりやすく、頼みやすいメニュー構成です。</p>
+        </div>
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
+          <article class="soft-card reveal rounded-lg p-7">
+            <p class="text-sm font-black text-[#a30000]">BASIC</p>
+            <h3 class="mt-3 text-2xl font-black">ベーグル単品</h3>
+            <p class="mt-4 text-4xl font-black">¥320<span class="text-base font-bold text-[#6f5f58]">〜</span></p>
+            <p class="mt-5 leading-7 text-[#6f5f58]">定番プレーンから季節限定まで、毎日の一品に。</p>
+          </article>
+          <article class="soft-card reveal rounded-lg border-[#a30000]/35 bg-[#fff7ef] p-7 shadow-2xl">
+            <p class="text-sm font-black text-[#a30000]">POPULAR</p>
+            <h3 class="mt-3 text-2xl font-black">コーヒーセット</h3>
+            <p class="mt-4 text-4xl font-black">¥680<span class="text-base font-bold text-[#6f5f58]">〜</span></p>
+            <p class="mt-5 leading-7 text-[#6f5f58]">好きなベーグルと本日のコーヒーを組み合わせた看板セット。</p>
+          </article>
+          <article class="soft-card reveal rounded-lg p-7">
+            <p class="text-sm font-black text-[#a30000]">GIFT</p>
+            <h3 class="mt-3 text-2xl font-black">ギフトボックス</h3>
+            <p class="mt-4 text-4xl font-black">¥1,980<span class="text-base font-bold text-[#6f5f58]">〜</span></p>
+            <p class="mt-5 leading-7 text-[#6f5f58]">秋田のお土産や差し入れに使いやすい詰め合わせ。</p>
+          </article>
+        </div>
+        <div class="image-frame reveal mt-10 aspect-[16/7] rounded-[2rem]">
+          <img src="images/plan-1.png" alt="ベーグルセットとギフトボックスの注文イメージ">
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-pad" aria-labelledby="contact-title">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[.9fr_1.1fr]">
+        <div class="reveal">
+          <p class="eyebrow">CONTACT</p>
+          <h2 id="contact-title" class="mt-4 text-4xl font-black leading-tight md:text-5xl">ご予約・大量注文もお気軽に。</h2>
+          <p class="mt-5 leading-8 text-[#5d4f49]">店頭受け取り、イベント用のまとまった注文、ギフト相談などを承ります。フォーム送信はデモのため、実際のご連絡はCTAからメールでお願いします。</p>
+          <div class="mt-8 rounded-lg border border-[#a30000]/15 bg-white/70 p-6">
+            <p class="text-sm font-black text-[#a30000]">営業時間</p>
+            <p class="mt-2 text-2xl font-black">8:00 - 18:00</p>
+            <p class="mt-2 text-sm leading-7 text-[#6f5f58]">定休日: 火曜日 / 秋田駅から徒歩圏内</p>
+          </div>
+        </div>
+        <form class="glass reveal rounded-2xl p-6 md:p-8" aria-label="お問い合わせフォーム">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block">
+              <span class="text-sm font-bold">お名前</span>
+              <input class="mt-2 w-full rounded-lg border border-[#a30000]/15 bg-white px-4 py-3 outline-none transition focus:border-[#a30000] focus:ring-4 focus:ring-[#a30000]/10" type="text" name="name" autocomplete="name" placeholder="例: 佐藤 花子">
+            </label>
+            <label class="block">
+              <span class="text-sm font-bold">メール</span>
+              <input class="mt-2 w-full rounded-lg border border-[#a30000]/15 bg-white px-4 py-3 outline-none transition focus:border-[#a30000] focus:ring-4 focus:ring-[#a30000]/10" type="email" name="email" autocomplete="email" placeholder="you@example.com">
+            </label>
+          </div>
+          <label class="mt-5 block">
+            <span class="text-sm font-bold">ご希望内容</span>
+            <select class="mt-2 w-full rounded-lg border border-[#a30000]/15 bg-white px-4 py-3 outline-none transition focus:border-[#a30000] focus:ring-4 focus:ring-[#a30000]/10" name="topic">
+              <option>店頭受け取り予約</option>
+              <option>ギフトボックス相談</option>
+              <option>イベント・大量注文</option>
+              <option>その他</option>
+            </select>
+          </label>
+          <label class="mt-5 block">
+            <span class="text-sm font-bold">メッセージ</span>
+            <textarea class="mt-2 min-h-36 w-full resize-y rounded-lg border border-[#a30000]/15 bg-white px-4 py-3 outline-none transition focus:border-[#a30000] focus:ring-4 focus:ring-[#a30000]/10" name="message" placeholder="ご希望の日時・数量などをご記入ください"></textarea>
+          </label>
+          <button class="cta mt-6 w-full px-6" type="button">内容を確認する</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="hero" class="section-pad hero-min relative overflow-hidden" aria-labelledby="hero-title">
+      <div class="absolute inset-0">
+        <img class="h-full w-full object-cover" src="images/hero.png" alt="CoffeeJackの店内でベーグルとコーヒーを楽しむ様子">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#190b08]/80 via-[#190b08]/45 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#fffaf4] to-transparent"></div>
+      </div>
+      <div class="relative mx-auto flex min-h-[680px] max-w-7xl items-center px-5 pt-20">
+        <div class="reveal max-w-2xl text-white">
+          <p class="inline-flex rounded-full border border-white/25 bg-white/15 px-4 py-2 text-sm font-bold backdrop-blur">Akita Bagel & Coffee</p>
+          <h1 id="hero-title" class="mt-6 text-5xl font-black leading-tight md:text-7xl">最高のベーグルをあなたに</h1>
+          <p class="mt-6 max-w-xl text-lg leading-9 text-white/88">秋田県で焼き上げる、香ばしくもっちりしたベーグル。丁寧に淹れたコーヒーと一緒に、朝も昼も心地よい時間を。</p>
+          <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+            <a class="cta px-8 py-3 text-base" href="mailto:info@example.com">今すぐ注文する</a>
+            <a class="inline-flex min-h-12 items-center justify-center rounded-full border border-white/35 bg-white/12 px-8 font-bold text-white backdrop-blur transition hover:bg-white/22 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/25" href="#features">特徴を見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section-pad" aria-labelledby="faq-title">
+      <div class="mx-auto max-w-4xl px-5">
+        <div class="reveal text-center">
+          <p class="eyebrow justify-center">FAQ</p>
+          <h2 id="faq-title" class="mt-4 text-4xl font-black md:text-5xl">よくある質問</h2>
+        </div>
+        <div class="mt-10 space-y-4">
+          <article class="soft-card reveal rounded-lg">
+            <button class="faq-btn flex w-full items-center justify-between gap-4 p-6 text-left" type="button" aria-expanded="false">
+              <span class="text-lg font-black">予約なしでも購入できますか？</span>
+              <span class="faq-icon grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#a30000] text-2xl leading-none text-white transition">+</span>
+            </button>
+            <div class="faq-panel hidden px-6 pb-6 leading-8 text-[#6f5f58]">はい、店頭で購入できます。人気商品は早めに売り切れる場合があるため、まとまった数量は事前連絡がおすすめです。</div>
+          </article>
+          <article class="soft-card reveal rounded-lg">
+            <button class="faq-btn flex w-full items-center justify-between gap-4 p-6 text-left" type="button" aria-expanded="false">
+              <span class="text-lg font-black">外国語メニューはありますか？</span>
+              <span class="faq-icon grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#a30000] text-2xl leading-none text-white transition">+</span>
+            </button>
+            <div class="faq-panel hidden px-6 pb-6 leading-8 text-[#6f5f58]">英語で内容がわかる簡易メニューを用意しています。具材やアレルギーについてもスタッフへお声がけください。</div>
+          </article>
+          <article class="soft-card reveal rounded-lg">
+            <button class="faq-btn flex w-full items-center justify-between gap-4 p-6 text-left" type="button" aria-expanded="false">
+              <span class="text-lg font-black">ギフトやイベント注文は可能ですか？</span>
+              <span class="faq-icon grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#a30000] text-2xl leading-none text-white transition">+</span>
+            </button>
+            <div class="faq-panel hidden px-6 pb-6 leading-8 text-[#6f5f58]">可能です。数量、受け取り日時、ご予算を添えてメールでご相談ください。内容に合わせて詰め合わせをご提案します。</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="voices" class="section-pad bg-white/50" aria-labelledby="voices-title">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[.95fr_1.05fr]">
+        <div class="image-frame reveal aspect-square rounded-[2rem]">
+          <img src="images/voice-1.png" alt="CoffeeJackでベーグルとコーヒーを楽しむお客様">
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">VOICES</p>
+          <h2 id="voices-title" class="mt-4 text-4xl font-black leading-tight md:text-5xl">秋田の人にも、旅の人にも。</h2>
+          <div class="mt-8 grid gap-5">
+            <blockquote class="soft-card rounded-lg p-6">
+              <p class="leading-8 text-[#5d4f49]">「朝のコーヒーとプレーンベーグルが定番になりました。重すぎず、でも満足感があります。」</p>
+              <footer class="mt-4 text-sm font-black text-[#a30000]">秋田市 / 30代</footer>
+            </blockquote>
+            <blockquote class="soft-card rounded-lg p-6">
+              <p class="leading-8 text-[#5d4f49]">「英語でも注文しやすく、旅行中に何度も立ち寄りました。お土産の箱も喜ばれました。」</p>
+              <footer class="mt-4 text-sm font-black text-[#a30000]">海外からのお客様</footer>
+            </blockquote>
+            <blockquote class="soft-card rounded-lg p-6">
+              <p class="leading-8 text-[#5d4f49]">「子どもから祖父母まで食べやすい味。週末の差し入れに使っています。」</p>
+              <footer class="mt-4 text-sm font-black text-[#a30000]">大仙市 / 40代</footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="company" class="section-pad" aria-labelledby="company-title">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[1fr_.9fr]">
+        <div class="reveal">
+          <p class="eyebrow">ABOUT</p>
+          <h2 id="company-title" class="mt-4 text-4xl font-black leading-tight md:text-5xl">CoffeeJackについて</h2>
+          <p class="mt-5 max-w-2xl leading-8 text-[#5d4f49]">秋田県の美味しいベーグルとコーヒーのお店。ミニマルで落ち着いた空間の中で、地元の人も観光で訪れる人も、自然体で過ごせる場所をつくっています。</p>
+          <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-lg border border-[#a30000]/15 bg-white/70 p-5">
+              <dt class="text-sm font-black text-[#a30000]">店舗名</dt>
+              <dd class="mt-2 font-bold">CoffeeJack</dd>
+            </div>
+            <div class="rounded-lg border border-[#a30000]/15 bg-white/70 p-5">
+              <dt class="text-sm font-black text-[#a30000]">所在地</dt>
+              <dd class="mt-2 font-bold">秋田県秋田市</dd>
+            </div>
+            <div class="rounded-lg border border-[#a30000]/15 bg-white/70 p-5">
+              <dt class="text-sm font-black text-[#a30000]">事業内容</dt>
+              <dd class="mt-2 font-bold">ベーグル・コーヒー販売</dd>
+            </div>
+            <div class="rounded-lg border border-[#a30000]/15 bg-white/70 p-5">
+              <dt class="text-sm font-black text-[#a30000]">お問い合わせ</dt>
+              <dd class="mt-2 font-bold">info@example.com</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="image-frame reveal aspect-[4/5] rounded-[2rem]">
+          <img src="images/shop-1.png" alt="秋田にあるCoffeeJackの店舗外観">
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-20" aria-label="注文CTA">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="reveal overflow-hidden rounded-[2rem] bg-[#241917] p-8 text-white shadow-2xl shadow-red-950/20 md:p-12">
+          <div class="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+            <div>
+              <p class="text-sm font-black text-[#f6bf73]">ORDER NOW</p>
+              <h2 class="mt-3 text-3xl font-black leading-tight md:text-5xl">焼きたての香りを、今日の予定に。</h2>
+              <p class="mt-4 max-w-2xl leading-8 text-white/78">店頭受け取りやギフトのご相談はメールで承ります。ご希望の日時と数量をお知らせください。</p>
+            </div>
+            <a class="cta px-8 py-3 text-base" href="mailto:info@example.com">今すぐ注文する</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#a30000]/10 bg-white/70 px-5 py-10" aria-label="フッター">
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <p class="text-sm font-bold text-[#6f5f58]">&copy; 2026 CoffeeJack. All rights reserved.</p>
+      <div class="flex flex-wrap gap-4 text-sm font-bold text-[#5d4f49]">
+        <a class="hover:text-[#a30000]" href="#" aria-label="Instagramへ移動">Instagram</a>
+        <a class="hover:text-[#a30000]" href="#" aria-label="Facebookへ移動">Facebook</a>
+        <a class="hover:text-[#a30000]" href="#" aria-label="Xへ移動">X</a>
+        <a class="hover:text-[#a30000]" href="#">利用規約</a>
+        <a class="hover:text-[#a30000]" href="#">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const headerOffset = 92;
+    const menuButton = document.getElementById('menuButton');
+    const mobileNav = document.getElementById('mobileNav');
+    const navLinks = Array.from(document.querySelectorAll('a[href^="#"]'));
+
+    function scrollToTarget(hash) {
+      const target = document.querySelector(hash);
+      if (!target) return;
+      const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#') return;
+        event.preventDefault();
+        scrollToTarget(hash);
+        history.pushState(null, '', hash);
+        if (!mobileNav.classList.contains('hidden')) {
+          mobileNav.classList.add('hidden');
+          menuButton.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = !mobileNav.classList.contains('hidden');
+      mobileNav.classList.toggle('hidden');
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+
+    document.querySelectorAll('.faq-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const panel = button.parentElement.querySelector('.faq-panel');
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!expanded));
+        panel.classList.toggle('hidden', expanded);
+      });
+    });
+
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        document.querySelectorAll('.nav-link').forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  </script>
+</body>
+</html>
